@@ -2089,8 +2089,11 @@
     <button class="dtab" data-svc="higie">
       <span>05. Higienização Profunda</span>
     </button>
+    <button class="dtab" data-svc="esportivos">
+      <span>06. Esportivos</span>
+    </button>
     <button class="dtab" data-svc="elite">
-      <span>06. Pacote JR Elite</span>
+      <span>07. Pacote JR Elite</span>
       <span class="dtab-tag">VIP 360°</span>
     </button>
   </div>
@@ -2194,7 +2197,7 @@
   </div>
 
   <div class="svc-filters">
-    <button class="svc-filter-btn active" data-filter="all">Todos os Serviços (11)</button>
+    <button class="svc-filter-btn active" data-filter="all">Todos os Serviços (12)</button>
     <button class="svc-filter-btn" data-filter="ppf-vitrificado">Vitrificados & PPF</button>
     <button class="svc-filter-btn" data-filter="lavagem">Lavagem & Detalhe</button>
     <button class="svc-filter-btn" data-filter="interior">Interior & Couro</button>
@@ -2407,8 +2410,27 @@
       <a href="https://wa.me/5512992228205?text=Ol%C3%A1%2C%20tenho%20interesse%20na%20Impermeabiliza%C3%A7%C3%A3o%20de%20Vidros." target="_blank" class="card-cta">Agendar no WhatsApp</a>
     </div>
 
-    <div class="svc-card featured-deal" data-cat="vip">
+    <div id="esportivos" class="svc-card featured-deal" data-cat="ppf-vitrificado">
       <div class="svc-num">11</div>
+      <div class="svc-badge">Esportivos</div>
+      <div class="svc-cat">Vitrificados &amp; PPF</div>
+      <h3 class="svc-name">LIMPEZA DE MANUTENÇÃO PARA ESPORTIVOS</h3>
+      <p class="svc-desc">Cuidado para carros esportivos com vitrificação ou PPF. Ajuda a evitar manchas e a prolongar a vida útil da proteção.</p>
+      <ul class="svc-items">
+        <li>Lavagem técnica sem agredir a proteção</li>
+        <li>Descontaminação química leve</li>
+        <li>Reforço da hidrorrepelência quando necessário</li>
+        <li>Finalização preservando o brilho original</li>
+      </ul>
+      <div class="price-wrap">
+        <div class="price-lbl">A partir de</div>
+        <div class="price-val">R$ 250</div>
+      </div>
+      <a href="https://wa.me/5512992228205?text=Ol%C3%A1!%20Tenho%20interesse%20na%20Limpeza%20de%20Manuten%C3%A7%C3%A3o%20para%20Esportivos%20com%20vitrifica%C3%A7%C3%A3o%20ou%20PPF." target="_blank" class="card-cta">Agendar no WhatsApp</a>
+    </div>
+
+    <div class="svc-card featured-deal" data-cat="vip">
+      <div class="svc-num">12</div>
       <div class="svc-badge">★ PACOTE SIGNATURE VIP</div>
       <div class="svc-cat">Experiência 360°</div>
       <h3 class="svc-name">PACOTE JR ELITE</h3>
@@ -2477,11 +2499,18 @@
           <div class="calc-svc-cost" id="calc-manutencao-cost">R$ 105 (Hatch)</div>
         </div>
       </div>
-      <div class="calc-svc-item" data-price="150" data-name="Manutenção p/ Vitrificados ou PPF">
+      <div class="calc-svc-item" id="calc-ppf" data-price="150" data-name="Manutenção p/ Vitrificados ou PPF">
         <div class="calc-checkbox"></div>
         <div class="calc-svc-info">
           <div class="calc-svc-title">Manutenção p/ Vitrificados ou PPF</div>
           <div class="calc-svc-cost">Base: R$ 150</div>
+        </div>
+      </div>
+      <div class="calc-svc-item" id="calc-esportivos" data-price="250" data-name="Limpeza de Manutenção para Esportivos (vitrificação ou PPF)">
+        <div class="calc-checkbox"></div>
+        <div class="calc-svc-info">
+          <div class="calc-svc-title">Limpeza de Manutenção para Esportivos (vitrificação ou PPF)</div>
+          <div class="calc-svc-cost">A partir de R$ 250</div>
         </div>
       </div>
       <div class="calc-svc-item" data-price="330" data-name="Detalhada Externa">
@@ -2845,6 +2874,16 @@
 
   // ── DADOS DO DASHBOARD TÉCNICO ──
   const studioDashData = {
+    esportivos: {
+      category: 'VITRIFICADOS & PPF',
+      title: 'LIMPEZA DE MANUTENÇÃO PARA ESPORTIVOS',
+      desc: 'Cuidado para carros esportivos com vitrificação ou PPF. Ajuda a evitar manchas e a prolongar a vida útil da proteção.',
+      price: 'R$ 250',
+      whatsMsg: 'Olá! Tenho interesse na Limpeza de Manutenção para Esportivos com vitrificação ou PPF.',
+      zones: {
+        paint: { included: true, items: ["Lavagem técnica sem agredir a proteção","Descontaminação química leve","Reforço da hidrorrepelência quando necessário","Finalização preservando o brilho original"] }
+      }
+    },
     ppf: {
       category: 'PROTEÇÃO • BRILHO • VALORIZAÇÃO',
       title: 'MANUTENÇÃO P/ VEÍCULOS VITRIFICADOS OU COM PPF',
@@ -3089,6 +3128,8 @@
     dashSvcCategory.textContent = data.category;
     dashSvcTitle.textContent = data.title;
     dashSvcDesc.textContent = data.desc;
+    document.querySelector('.dash-banner-price-lbl').textContent =
+      svcKey === 'esportivos' ? 'A partir de' : 'Valor Estimado';
     dashSvcPrice.textContent = data.price;
     dashWhatsBtn.href = `https://wa.me/5512992228205?text=${encodeURIComponent(data.whatsMsg)}`;
 
@@ -3098,6 +3139,9 @@
       const statusEl = document.getElementById(`dz-${k}-status`);
       const listEl = document.getElementById(`dz-${k}-list`);
       const info = data.zones[k];
+      cardEl.style.display = info ? '' : 'none';
+      cardEl.style.gridColumn = svcKey === 'esportivos' ? '1 / -1' : '';
+      if (!info) return;
 
       if (info.included) {
         cardEl.classList.add('included');
@@ -3158,6 +3202,14 @@
 
   svcItems.forEach(item => {
     item.addEventListener('click', () => {
+      // Evita somar duas modalidades de manutenção para o mesmo carro.
+      const sports = document.getElementById('calc-esportivos');
+      const regular = [document.getElementById('calc-ppf'), document.getElementById('calc-manutencao-item')];
+      const incompatible = item === sports ? regular : regular.includes(item) ? [sports] : [];
+      incompatible.forEach(other => {
+        other.classList.remove('checked');
+        other.querySelector('.calc-checkbox').textContent = '';
+      });
       item.classList.toggle('checked');
       const chk = item.querySelector('.calc-checkbox');
       chk.textContent = item.classList.contains('checked') ? '✓' : '';
@@ -3185,7 +3237,7 @@
           finalEstimate += manutPriceForSelected;
         } else {
           const base = parseFloat(item.dataset.price);
-          finalEstimate += Math.round(base * vehicleMultiplier);
+          finalEstimate += item.id === 'calc-esportivos' ? base : Math.round(base * vehicleMultiplier);
         }
         selectedServices.push(item.dataset.name);
       }
