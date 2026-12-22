@@ -961,6 +961,7 @@
       margin-bottom: 34px;
     }
     .v-type-card {
+      min-width: 0;
       background: var(--dk);
       border: 1.5px solid rgba(255, 255, 255, 0.07);
       padding: 18px 16px;
@@ -979,16 +980,29 @@
       box-shadow: 0 0 18px rgba(255, 107, 0, 0.25);
     }
     .v-type-icon-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      height: 38px;
-      color: #aaa;
-      transition: color 0.2s ease, transform 0.2s ease;
+      display: grid;
+      place-items: center;
+      width: min(100%, 158px);
+      aspect-ratio: 200 / 82;
+      margin: 0 auto 10px;
+      color: #b9bfc6;
+      transition: color .24s ease, transform .24s ease, filter .24s ease;
+    }
+    .v-type-icon-wrap svg { display: block; width: 100%; height: auto; }
+    @media (hover: hover) {
+      .v-type-card:hover .v-type-icon-wrap {
+        color: #e4e8ec;
+        transform: translateY(-3px);
+      }
     }
     .v-type-card.selected .v-type-icon-wrap {
       color: var(--or);
-      transform: scale(1.08);
+      filter: drop-shadow(0 2px 5px rgba(255, 107, 0, .32));
+      transform: translateY(-2px) scale(1.035);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .v-type-card, .v-type-icon-wrap { transition: none; }
+      .v-type-card .v-type-icon-wrap { transform: none !important; }
     }
     .v-type-name {
       font-family: var(--fc);
@@ -2462,28 +2476,112 @@
     <div class="vehicle-types">
       <div class="v-type-card selected" data-type="Hatch / Compacto" data-mult="1.0">
         <div class="v-type-icon-wrap">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14l2-6h9l4 6"/><rect x="2" y="14" width="20" height="5" rx="2"/><circle cx="7" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+          <svg viewBox="0 0 200 82" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="jr-paint-0" x2="0" y2="100%">
+              <stop stop-color="currentColor" stop-opacity=".45"/><stop offset=".38" stop-color="currentColor" stop-opacity=".12"/>
+              <stop offset=".52" stop-color="currentColor" stop-opacity=".52"/><stop offset=".78" stop-color="currentColor" stop-opacity=".08"/><stop offset="1" stop-color="currentColor" stop-opacity=".35"/>
+            </linearGradient></defs>
+            <path d="M12 77H190" opacity=".24" stroke-width="1"/>
+            <path fill="url(#jr-paint-0)" d="M20 61L21 51Q23 42 33 40L61 35Q78 21 91 19Q110 16 157 19L164 18L161 22L171 38L178 41L179 54L181 56L178 62L163 64V64a15 15 0 0 0 -30 0V64H66V64a15 15 0 0 0 -30 0V64Z"/>
+            <path d="M68 35Q85 21 98 22L109 22L106 34Z M113 22L142 23L148 32L111 34Z M147 23L155 24L161 31L152 32Z" fill="#101216" stroke-width="1.2"/>
+            <path d="M68 36L66 49L70 61M109 36L107 57L109 61M150 34L135 44L129 61M161 22L155 22M27 54L21 55M27 59L22 59M99 40h5M130 39h5" stroke-width="1.3" opacity=".85"/>
+            <path d="M72 60L127 57M68 45L130 43" opacity=".65" stroke-width="1.3"/>
+            <path fill="currentColor" stroke="none" d="M23 46L39 43L34 48L23 49Z M176 41L159 39L164 44L177 46Z M70 36l1 -6q10 -3 9 3l-6 3Z"/>
+            <g transform="translate(51 64) scale(1)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+            <g transform="translate(148 64) scale(1)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
         </div>
         <div class="v-type-name">Hatch / Compacto</div>
         <div class="v-type-sub">Ex: Onix, Gol, HB20, Polo</div>
       </div>
       <div class="v-type-card" data-type="Sedan Médio" data-mult="1.1">
         <div class="v-type-icon-wrap">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-5h10l4 5"/><rect x="1" y="13" width="22" height="5" rx="2"/><circle cx="6.5" cy="18.5" r="2"/><circle cx="17.5" cy="18.5" r="2"/><line x1="11" y1="8" x2="11" y2="13"/></svg>
+          <svg viewBox="0 0 200 82" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="jr-paint-1" x2="0" y2="100%">
+              <stop stop-color="currentColor" stop-opacity=".45"/><stop offset=".38" stop-color="currentColor" stop-opacity=".12"/>
+              <stop offset=".52" stop-color="currentColor" stop-opacity=".52"/><stop offset=".78" stop-color="currentColor" stop-opacity=".08"/><stop offset="1" stop-color="currentColor" stop-opacity=".35"/>
+            </linearGradient></defs>
+            <path d="M12 77H190" opacity=".24" stroke-width="1"/>
+            <path fill="url(#jr-paint-1)" d="M9 61L11 49L16 45Q24 40 56 37Q80 22 97 21Q119 19 132 24L164 36L187 37L185 42L190 47L191 58L187 61L166 64V64a15 15 0 0 0 -30 0V64H58V64a15 15 0 0 0 -30 0V64Z"/>
+            <path d="M63 37Q87 22 105 24L101 36Z M109 24Q121 24 131 28L150 34L106 36Z" fill="#101216" stroke-width="1.2"/>
+            <path d="M65 38L61 49L65 61M104 37L101 52L103 61M150 35L136 43L127 61M96 42h5M130 40h5M11 54h10l-3 5h-8M181 55h9" stroke-width="1.3" opacity=".85"/>
+            <path d="M64 60L130 57M60 47L133 45" opacity=".65" stroke-width="1.3"/>
+            <path fill="currentColor" stroke="none" d="M13 48L36 44L29 49L12 51Z M188 45L164 40L171 45L189 49Z M64 38l1 -6q10 -3 9 3l-6 3Z"/>
+            <g transform="translate(43 64) scale(1)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+            <g transform="translate(151 64) scale(1)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
         </div>
         <div class="v-type-name">Sedan</div>
         <div class="v-type-sub">Ex: Corolla, Civic, Virtus, Cruze</div>
       </div>
       <div class="v-type-card" data-type="SUV / Crossover" data-mult="1.25">
         <div class="v-type-icon-wrap">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l2-7h12l3 7"/><rect x="1.5" y="12" width="21" height="6" rx="2"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/></svg>
+          <svg viewBox="0 0 200 82" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="jr-paint-2" x2="0" y2="100%">
+              <stop stop-color="currentColor" stop-opacity=".45"/><stop offset=".38" stop-color="currentColor" stop-opacity=".12"/>
+              <stop offset=".52" stop-color="currentColor" stop-opacity=".52"/><stop offset=".78" stop-color="currentColor" stop-opacity=".08"/><stop offset="1" stop-color="currentColor" stop-opacity=".35"/>
+            </linearGradient></defs>
+            <path d="M12 77H190" opacity=".24" stroke-width="1"/>
+            <path fill="url(#jr-paint-2)" d="M13 59L13 44L17 37Q25 34 53 32L74 15Q78 12 91 12L158 13L171 15L168 18L181 33L186 36L186 49L190 52L187 59L168 61V62a17 17 0 0 0 -34 0V61H62V62a17 17 0 0 0 -34 0V61Z"/>
+            <path d="M59 32L77 17L100 16L99 31Z M105 16L134 16L136 30L104 31Z M140 16L158 17L169 28L142 30Z" fill="#101216" stroke-width="1.2"/>
+            <path d="M60 34L62 43L68 57M102 32L102 58M137 31L138 39L129 55M91 38h6M125 37h6M81 11L86 8H148L154 12M14 50h8l-2 5h-7M180 51h7" stroke-width="1.3" opacity=".85"/>
+            <path d="M68 57L128 54M64 42L133 40" opacity=".65" stroke-width="1.3"/>
+            <path fill="currentColor" stroke="none" d="M14 40L34 38L30 43L14 44Z M185 36L167 34L170 39L186 41Z M60 33l1 -6q10 -3 9 3l-6 3Z"/>
+            <g transform="translate(45 62) scale(1.16)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+            <g transform="translate(151 62) scale(1.16)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
         </div>
         <div class="v-type-name">SUV / Crossover</div>
         <div class="v-type-sub">Ex: Compass, Renegade, Creta, T-Cross</div>
       </div>
       <div class="v-type-card" data-type="Picape / Grande" data-mult="1.4">
         <div class="v-type-icon-wrap">
-          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13l2-6h9v6"/><path d="M13 13h9v4H2v-4z"/><line x1="13" y1="7" x2="13" y2="13"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="18.5" r="2.5"/></svg>
+          <svg viewBox="0 0 200 82" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <defs><linearGradient id="jr-paint-3" x2="0" y2="100%">
+              <stop stop-color="currentColor" stop-opacity=".45"/><stop offset=".38" stop-color="currentColor" stop-opacity=".12"/>
+              <stop offset=".52" stop-color="currentColor" stop-opacity=".52"/><stop offset=".78" stop-color="currentColor" stop-opacity=".08"/><stop offset="1" stop-color="currentColor" stop-opacity=".35"/>
+            </linearGradient></defs>
+            <path d="M12 77H190" opacity=".24" stroke-width="1"/>
+            <path fill="url(#jr-paint-3)" d="M6 56L6 37L11 32L49 28L67 13Q71 10 82 10H121L126 15L128 31L192 31L192 52L196 53L195 58L173 59V62a17 17 0 0 0 -34 0V59H56V62a17 17 0 0 0 -34 0V59Z"/>
+            <path d="M55 29L71 15L89 14L88 29Z M94 14L119 14L122 29L94 29Z" fill="#101216" stroke-width="1.2"/>
+            <path d="M55 31L57 41L60 55M91 30L92 56M125 29L126 56M128 32L130 55M81 36h6M113 36h6M131 35H188M6 47h10l-2 6H6M58 62H128M189 53h6" stroke-width="1.3" opacity=".85"/>
+            <path d="M62 55L133 52M58 39L138 37" opacity=".65" stroke-width="1.3"/>
+            <path fill="currentColor" stroke="none" d="M7 35L24 35L19 41L7 41Z M191 35H184L185 46H192Z M56 30l1 -6q10 -3 9 3l-6 3Z"/>
+            <g transform="translate(39 62) scale(1.16)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+            <g transform="translate(156 62) scale(1.16)">
+              <circle r="12" fill="#101114" stroke-width="1.6"/><circle r="8" stroke-width="1.4"/>
+              <path d="M0-8V8M-8 0H8M-5.6-5.6L5.6 5.6M5.6-5.6L-5.6 5.6" stroke-width="1.6"/>
+              <circle r="2" fill="currentColor" stroke="none"/>
+            </g>
+          </svg>
         </div>
         <div class="v-type-name">Picape / Grande</div>
         <div class="v-type-sub">Ex: Hilux, Ranger, Toro, S10, SW4</div>
